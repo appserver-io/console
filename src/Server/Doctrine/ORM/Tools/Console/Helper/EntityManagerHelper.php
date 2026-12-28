@@ -68,7 +68,7 @@ class EntityManagerHelper extends \Doctrine\ORM\Tools\Console\Helper\EntityManag
      * @return \Doctrine\ORM\EntityManagerInterface The entity manager instance
      * @throws \Exception Is thrown, if not default entity manager is available
      */
-    public function getEntityManager()
+    public function getEntityManager(): \Doctrine\ORM\EntityManagerInterface
     {
 
         // load the applications persistence manager
@@ -90,7 +90,7 @@ class EntityManagerHelper extends \Doctrine\ORM\Tools\Console\Helper\EntityManag
      * @return string The canonical name
      * @see \Doctrine\DBAL\Tools\Console\Helper\ConnectionHelper::getName()
      */
-    public function getName()
+    public function getName(): string
     {
         return 'em';
     }

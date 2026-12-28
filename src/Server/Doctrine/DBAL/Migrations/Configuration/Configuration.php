@@ -162,7 +162,7 @@ class Configuration extends \Doctrine\DBAL\Migrations\Configuration\Configuratio
      * @param \Doctrine\DBAL\Migrations\OutputWriter                    $outputWriter A OutputWriter instance
      * @param \Doctrine\DBAL\Migrations\Finder\MigrationFinderInterface $finder       Migration files finder
      */
-    public function __construct(Connection $connection, OutputWriter $outputWriter = null, MigrationFinderInterface $finder = null)
+    public function __construct(Connection $connection, ?OutputWriter $outputWriter = null, ?MigrationFinderInterface $finder = null)
     {
 
         // set the container, connection and the migration finder instance
@@ -876,7 +876,7 @@ class Configuration extends \Doctrine\DBAL\Migrations\Configuration\Configuratio
      * @param \DateTimeInterface|null $now Defaults to the current time in UTC
      * @return string The newly generated version
      */
-    public function generateVersionNumber(\DateTimeInterface $now=null)
+    public function generateVersionNumber(?\DateTimeInterface $now=null)
     {
         $now = $now ?: new \DateTime('now', new \DateTimeZone('UTC'));
 

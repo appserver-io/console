@@ -38,7 +38,7 @@ class EntityManagerHelper extends \AppserverIo\Console\Server\Doctrine\ORM\Tools
      * @return string The canonical name
      * @see \Doctrine\DBAL\Tools\Console\Helper\ConnectionHelper::getName()
      */
-    public function getName()
+    public function getName(): string
     {
         return 'entityManager';
     }

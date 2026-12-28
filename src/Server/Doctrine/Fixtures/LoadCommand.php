@@ -62,7 +62,7 @@ class LoadCommand extends \AppserverIo\Console\Client\Commands\Fixtures\LoadComm
      * @throws \InvalidArgumentException When this abstract method is not implemented
      * @see \Symfony\Component\Console\Command\Command::execute()
      */
-    public function execute(InputInterface $input, OutputInterface $output)
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
 
         // load the helper for the fixture loader to use
@@ -106,12 +106,10 @@ class LoadCommand extends \AppserverIo\Console\Client\Commands\Fixtures\LoadComm
 
             // invoke the executor and return
             $executor->execute($fixtures, $input->getOption('append'));
-            return;
+            return 0;
         }
 
         // throw an exception if no fixtures are available
-        throw new \InvalidArgumentException(
-            sprintf('Could not find any fixtures to load in: %s', "\n\n- ".implode("\n- ", $paths))
-        );
+        throw new \InvalidArgumentException('Could not find any fixtures to load');
     }
 }

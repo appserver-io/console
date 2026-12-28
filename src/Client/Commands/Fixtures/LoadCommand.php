@@ -58,7 +58,7 @@ class LoadCommand extends Command
      * @return void
      * @see \Symfony\Component\Console\Command\Command::configure()
      */
-    protected function configure()
+    protected function configure(): void
     {
 
         // initialize the command

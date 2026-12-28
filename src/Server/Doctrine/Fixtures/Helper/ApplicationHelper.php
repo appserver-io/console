@@ -68,7 +68,7 @@ class ApplicationHelper extends Helper
      * @return string The canonical name
      * @see \Doctrine\DBAL\Tools\Console\Helper\ConnectionHelper::getName()
      */
-    public function getName()
+    public function getName(): string
     {
         return 'application';
     }

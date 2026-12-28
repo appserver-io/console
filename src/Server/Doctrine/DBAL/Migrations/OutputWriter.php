@@ -43,7 +43,7 @@ class OutputWriter extends \Doctrine\DBAL\Migrations\OutputWriter
      *
      * @param \Closure $closure The closure
      */
-    public function __construct(\Closure $closure = null)
+    public function __construct(?\Closure $closure = null)
     {
         if ($closure === null) {
             $closure = function ($message) {

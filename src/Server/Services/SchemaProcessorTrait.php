@@ -22,7 +22,6 @@ namespace AppserverIo\Console\Server\Services;
 
 use Doctrine\ORM\Tools\SchemaTool;
 use Doctrine\DBAL\DriverManager;
-use Doctrine\DBAL\Schema\Comparator;
 use Doctrine\DBAL\Schema\SqliteSchemaManager;
 use AppserverIo\Console\Server\Doctrine\Fixtures\Purger\ORMPurger;
 use AppserverIo\Console\Server\Doctrine\Fixtures\Executor\ORMExecutor;
@@ -101,7 +100,7 @@ trait SchemaProcessorTrait
             }
             // create a new connection WITHOUT the database name
             $cn = DriverManager::getConnection($params);
-            $sm = $cn->getDriver()->getSchemaManager($cn);
+            $sm = $cn->createSchemaManager();
             // SQLite doesn't support database creation by a method
             if ($sm instanceof SqliteSchemaManager) {
                 return;
@@ -110,7 +109,7 @@ trait SchemaProcessorTrait
             if (!in_array($dbname, $sm->listDatabases())) {
                 $sm->createDatabase($dbname);
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             \error($e);
         }
     }
@@ -134,7 +133,7 @@ trait SchemaProcessorTrait
             }
             // create a new connection WITHOUT the database name
             $cn = DriverManager::getConnection($params);
-            $sm = $cn->getDriver()->getSchemaManager($cn);
+            $sm = $cn->createSchemaManager();
             // SQLite doesn't support database creation by a method
             if ($sm instanceof SqliteSchemaManager) {
                 return;
@@ -143,7 +142,7 @@ trait SchemaProcessorTrait
             if (in_array($dbname, $sm->listDatabases())) {
                 $sm->dropDatabase($dbname);
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             \error($e);
         }
     }
@@ -160,14 +159,14 @@ trait SchemaProcessorTrait
         // load the entity manager and the schema tools
         $entityManager = $this->getEntityManager();
         $schemaTool = new SchemaTool($entityManager);
-        $schemaManager = $entityManager->getConnection()->getSchemaManager();
-        $comparator = new Comparator();
+        $schemaManager = $entityManager->getConnection()->createSchemaManager();
+        $comparator = $schemaManager->createComparator();
 
         // load the class definitions
         $classes = $entityManager->getMetadataFactory()->getAllMetadata();
 
         // load the two schemas
-        $dbSchema = $schemaManager->createSchema();
+        $dbSchema = $schemaManager->introspectSchema();
         $entitySchema = $schemaTool->getSchemaFromMetadata($classes);
 
         // we also need the platform
@@ -178,11 +177,11 @@ trait SchemaProcessorTrait
 
         // we have to compare two ways, as deleting columns within the entities might fail our comparison otherwise
         try {
-            $schemaDiff = $comparator->compare($dbSchema, $entitySchema);
-            $diffSql = $schemaDiff->toSql($platform);
-        } catch (\Exception $e) {
-            $schemaDiff = $comparator->compare($entitySchema, $dbSchema);
-            $diffSql = $schemaDiff->toSql($platform);
+            $schemaDiff = $comparator->compareSchemas($dbSchema, $entitySchema);
+            $diffSql = $platform->getAlterSchemaSQL($schemaDiff);
+        } catch (\Throwable $e) {
+            $schemaDiff = $comparator->compareSchemas($entitySchema, $dbSchema);
+            $diffSql = $platform->getAlterSchemaSQL($schemaDiff);
         }
 
         // return TRUE if the diff is empty, else FALSE
@@ -209,7 +208,7 @@ trait SchemaProcessorTrait
 
             // create or update the schema
             $schemaTool->updateSchema($classes);
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             \error($e);
         }
     }

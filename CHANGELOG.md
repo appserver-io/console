@@ -1,3 +1,15 @@
+# Version 13.0.0
+
+## Bugfixes
+
+* None
+
+## Features
+
+* Compatibility with PHP 8 (requires at least 8.2)
+* Update to Symfony 6.4/7, Doctrine ORM 2.20 and DBAL 3
+* The commands of Doctrine Migrations are not registered anymore, the supported version does not exist for PHP 8
+
 # Version 12.0.0
 
 ## Bugfixes

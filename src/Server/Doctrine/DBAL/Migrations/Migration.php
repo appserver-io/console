@@ -128,7 +128,7 @@ class Migration
      *
      * @throws \Doctrine\DBAL\Migrations\MigrationException
      */
-    public function migrate($to = null, $dryRun = false, $timeAllQueries = false, callable $confirm = null)
+    public function migrate($to = null, $dryRun = false, $timeAllQueries = false, ?callable $confirm = null)
     {
         /**
          * If no version to migrate to is given we default to the last available one.
@@ -203,7 +203,7 @@ class Migration
         return [];
     }
 
-    private function migrationsCanExecute(callable $confirm=null)
+    private function migrationsCanExecute(?callable $confirm=null)
     {
         return null === $confirm ? true : $confirm();
     }
