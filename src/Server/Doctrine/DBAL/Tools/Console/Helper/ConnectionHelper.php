@@ -29,8 +29,36 @@ namespace AppserverIo\Console\Server\Doctrine\DBAL\Tools\Console\Helper;
  * @link      https://github.com/appserver-io/console
  * @link      http://www.appserver.io
  */
-class ConnectionHelper extends \Doctrine\DBAL\Tools\Console\Helper\ConnectionHelper
+class ConnectionHelper extends \Symfony\Component\Console\Helper\Helper
 {
+
+    /**
+     * The database connection.
+     *
+     * @var \Doctrine\DBAL\Connection
+     */
+    protected $connection;
+
+    /**
+     * Initializes the helper with the passed connection.
+     *
+     * @param \Doctrine\DBAL\Connection $connection The database connection
+     */
+    public function __construct(\Doctrine\DBAL\Connection $connection)
+    {
+        $this->connection = $connection;
+    }
+
+    /**
+     * Returns the database connection.
+     *
+     * @return \Doctrine\DBAL\Connection The connection
+     */
+    public function getConnection()
+    {
+        return $this->connection;
+    }
+
 
     /**
      * Returns the canonical name of this helper.
@@ -38,7 +66,7 @@ class ConnectionHelper extends \Doctrine\DBAL\Tools\Console\Helper\ConnectionHel
      * @return string The canonical name
      * @see \Doctrine\DBAL\Tools\Console\Helper\ConnectionHelper::getName()
      */
-    public function getName()
+    public function getName(): string
     {
         return 'db';
     }

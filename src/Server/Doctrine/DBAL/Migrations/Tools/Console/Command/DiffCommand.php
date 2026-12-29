@@ -43,13 +43,13 @@ class DiffCommand extends GenerateCommand
      */
     protected $schemaProvider;
 
-    public function __construct(SchemaProviderInterface $schemaProvider = null)
+    public function __construct(?SchemaProviderInterface $schemaProvider = null)
     {
         $this->schemaProvider = $schemaProvider;
         parent::__construct();
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         parent::configure();
 
@@ -72,7 +72,7 @@ EOT
         ;
     }
 
-    public function execute(InputInterface $input, OutputInterface $output)
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $isDbalOld = (DbalVersion::compare('2.2.0') > 0);
         $configuration = $this->getMigrationConfiguration($input, $output);
@@ -118,7 +118,7 @@ EOT
         if (! $up && ! $down) {
             $output->writeln('No changes detected in your mapping information.');
 
-            return;
+            return 0;
         }
 
         $version = $configuration->generateVersionNumber();

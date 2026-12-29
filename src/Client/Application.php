@@ -21,7 +21,6 @@
 namespace AppserverIo\Console\Client;
 
 use Symfony\Component\DependencyInjection\ContainerInterface;
-use Symfony\Component\DependencyInjection\ContainerAwareInterface;
 
 /**
  * The console application.
@@ -32,7 +31,7 @@ use Symfony\Component\DependencyInjection\ContainerAwareInterface;
  * @link      https://github.com/appserver-io/console
  * @link      http://www.appserver.io
  */
-class Application extends \Symfony\Component\Console\Application implements ContainerAwareInterface
+class Application extends \Symfony\Component\Console\Application
 {
 
     /**
@@ -49,7 +48,7 @@ class Application extends \Symfony\Component\Console\Application implements Cont
      *
      * @return void
      */
-    public function setContainer(ContainerInterface $container = null)
+    public function setContainer(?ContainerInterface $container = null)
     {
         $this->container = $container;
     }

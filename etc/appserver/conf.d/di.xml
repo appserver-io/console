@@ -5,6 +5,8 @@
     <!--  BEAN DEFINITIONS                                                                    -->
     <!-- ==================================================================================== -->
 
+    <!-- The beans for the database migrations are gone, as they need doctrine/migrations 1.5, that doesn't support PHP 8 -->
+
     <beans>
 
         <!-- ================================================================================ -->
@@ -47,28 +49,11 @@
                 <epb-link>SchemaProcessor</epb-link>
             </epb-ref>
         </bean>
-        <bean>
-            <name>ExecuteMigrationsStep</name>
-            <class>AppserverIo\Console\Server\Provisioning\ExecuteMigrationsStep</class>
-            <shared>false</shared>
-            <res-ref>
-                <res-ref-name>Provider</res-ref-name>
-                <res-ref-type>ProviderInterface</res-ref-type>
-            </res-ref>
-            <epb-ref>
-                <epb-ref-name>SchemaProcessor</epb-ref-name>
-                <epb-link>SchemaProcessor</epb-link>
-            </epb-ref>
-        </bean>
 
         <!-- ================================================================================ -->
         <!--  APPLICATION BEAN DEFINITIONS                                                    -->
         <!-- ================================================================================ -->
 
-        <bean>
-            <name>OutputWriter</name>
-            <class>AppserverIo\Console\Server\Doctrine\DBAL\Migrations\OutputWriter</class>
-        </bean>
         <bean>
             <name>Connection</name>
             <class>Doctrine\DBAL\Connection</class>
@@ -86,11 +71,18 @@
             </factory>
         </bean>
         <bean>
+            <name>ConnectionProvider</name>
+            <class>Doctrine\DBAL\Tools\Console\ConnectionProvider\SingleConnectionProvider</class>
+            <bean-ref>
+                <bean-ref-name>Connection</bean-ref-name>
+            </bean-ref>
+        </bean>
+        <bean>
             <name>SchemaManager</name>
             <class>Doctrine\DBAL\Schema\AbstractSchemaManager</class>
             <factory>
                 <name>Connection</name>
-                <method>getSchemaManager</method>
+                <method>createSchemaManager</method>
             </factory>
         </bean>
         <bean>
@@ -100,25 +92,6 @@
                 <name>Connection</name>
                 <method>getDatabasePlatform</method>
             </factory>
-        </bean>
-        <bean>
-            <name>Configuration</name>
-            <class>AppserverIo\Console\Server\Doctrine\DBAL\Migrations\Configuration\Configuration</class>
-            <bean-ref>
-                <bean-ref-name>Connection</bean-ref-name>
-            </bean-ref>
-            <bean-ref>
-                <bean-ref-name>OutputWriter</bean-ref-name>
-            </bean-ref>
-        </bean>
-        <bean>
-            <name>Version</name>
-            <class>AppserverIo\Console\Server\Doctrine\DBAL\Migrations\Version</class>
-            <shared>false</shared>
-            <bean-ref>
-                <bean-ref-name>Configuration</bean-ref-name>
-                <bean-link>Configuration</bean-link>
-            </bean-ref>
         </bean>
         <bean>
             <name>FixtureLoader</name>
@@ -145,17 +118,6 @@
             <class>Symfony\Component\Console\Helper\QuestionHelper</class>
         </bean>
         <bean>
-            <name>ConfigurationHelper</name>
-            <class>AppserverIo\Console\Server\Doctrine\DBAL\Migrations\Tools\Console\Helper\ConfigurationHelper</class>
-            <res-ref>
-                <res-ref-name>Application</res-ref-name>
-                <res-ref-type>ApplicationInterface</res-ref-type>
-            </res-ref>
-            <bean-ref>
-                <bean-ref-name>Connection</bean-ref-name>
-            </bean-ref>
-        </bean>
-        <bean>
             <name>EntityManagerHelper</name>
             <class>AppserverIo\Console\Server\Doctrine\ORM\Tools\Console\Helper\EntityManagerHelper</class>
             <res-ref>
@@ -174,14 +136,6 @@
         <bean>
             <name>ApplicationHelper</name>
             <class>AppserverIo\Console\Server\Doctrine\Fixtures\Helper\ApplicationHelper</class>
-            <res-ref>
-                <res-ref-name>Application</res-ref-name>
-                <res-ref-type>ApplicationInterface</res-ref-type>
-            </res-ref>
-        </bean>
-        <bean>
-            <name>MigrationEntityManagerHelper</name>
-            <class>AppserverIo\Console\Server\Doctrine\DBAL\Migrations\Tools\Console\Helper\EntityManagerHelper</class>
             <res-ref>
                 <res-ref-name>Application</res-ref-name>
                 <res-ref-type>ApplicationInterface</res-ref-type>
@@ -209,19 +163,11 @@
             </method-invocation>
             <method-invocation>
                 <method-name>set</method-name>
-                <argument>ConfigurationHelper</argument>
-            </method-invocation>
-            <method-invocation>
-                <method-name>set</method-name>
                 <argument>FixtureLoaderHelper</argument>
             </method-invocation>
             <method-invocation>
                 <method-name>set</method-name>
                 <argument>ApplicationHelper</argument>
-            </method-invocation>
-            <method-invocation>
-                <method-name>set</method-name>
-                <argument>MigrationEntityManagerHelper</argument>
             </method-invocation>
         </bean>
 
@@ -229,38 +175,6 @@
         <!--  COMMAND BEAN DEFINITIONS                                                        -->
         <!-- ================================================================================ -->
 
-        <bean>
-            <name>DiffCommand</name>
-            <class>AppserverIo\Console\Server\Doctrine\DBAL\Migrations\Tools\Console\Command\DiffCommand</class>
-        </bean>
-        <bean>
-            <name>ExecuteCommand</name>
-            <class>Doctrine\DBAL\Migrations\Tools\Console\Command\ExecuteCommand</class>
-        </bean>
-        <bean>
-            <name>GenerateCommand</name>
-            <class>AppserverIo\Console\Server\Doctrine\DBAL\Migrations\Tools\Console\Command\GenerateCommand</class>
-        </bean>
-        <bean>
-            <name>LatestCommand</name>
-            <class>Doctrine\DBAL\Migrations\Tools\Console\Command\LatestCommand</class>
-        </bean>
-        <bean>
-            <name>MigrateCommand</name>
-            <class>Doctrine\DBAL\Migrations\Tools\Console\Command\MigrateCommand</class>
-        </bean>
-        <bean>
-            <name>StatusCommand</name>
-            <class>Doctrine\DBAL\Migrations\Tools\Console\Command\StatusCommand</class>
-        </bean>
-        <bean>
-            <name>UpToDateCommand</name>
-            <class>Doctrine\DBAL\Migrations\Tools\Console\Command\UpToDateCommand</class>
-        </bean>
-        <bean>
-            <name>VersionCommand</name>
-            <class>Doctrine\DBAL\Migrations\Tools\Console\Command\VersionCommand</class>
-        </bean>
         <bean>
             <name>CollectionRegionCommand</name>
             <class>Doctrine\ORM\Tools\Console\Command\ClearCache\CollectionRegionCommand</class>
@@ -338,16 +252,18 @@
             <class>Doctrine\ORM\Tools\Console\Command\ValidateSchemaCommand</class>
         </bean>
         <bean>
-            <name>ImportCommand</name>
-            <class>Doctrine\DBAL\Tools\Console\Command\ImportCommand</class>
-        </bean>
-        <bean>
             <name>ReservedWordsCommand</name>
             <class>Doctrine\DBAL\Tools\Console\Command\ReservedWordsCommand</class>
+            <bean-ref>
+                <bean-ref-name>ConnectionProvider</bean-ref-name>
+            </bean-ref>
         </bean>
         <bean>
             <name>RunSqlCommand</name>
             <class>Doctrine\DBAL\Tools\Console\Command\RunSqlCommand</class>
+            <bean-ref>
+                <bean-ref-name>ConnectionProvider</bean-ref-name>
+            </bean-ref>
         </bean>
         <bean>
             <name>LoadCommand</name>
@@ -364,38 +280,6 @@
             <method-invocation>
                 <method-name>setHelperSet</method-name>
                 <argument>HelperSet</argument>
-            </method-invocation>
-            <method-invocation>
-                <method-name>add</method-name>
-                <argument>DiffCommand</argument>
-            </method-invocation>
-            <method-invocation>
-                <method-name>add</method-name>
-                <argument>ExecuteCommand</argument>
-            </method-invocation>
-            <method-invocation>
-                <method-name>add</method-name>
-                <argument>GenerateCommand</argument>
-            </method-invocation>
-            <method-invocation>
-                <method-name>add</method-name>
-                <argument>LatestCommand</argument>
-            </method-invocation>
-            <method-invocation>
-                <method-name>add</method-name>
-                <argument>MigrateCommand</argument>
-            </method-invocation>
-            <method-invocation>
-                <method-name>add</method-name>
-                <argument>UpToDateCommand</argument>
-            </method-invocation>
-            <method-invocation>
-                <method-name>add</method-name>
-                <argument>VersionCommand</argument>
-            </method-invocation>
-            <method-invocation>
-                <method-name>add</method-name>
-                <argument>StatusCommand</argument>
             </method-invocation>
             <method-invocation>
                 <method-name>add</method-name>
@@ -472,10 +356,6 @@
             <method-invocation>
                 <method-name>add</method-name>
                 <argument>ValidateSchemaCommand</argument>
-            </method-invocation>
-            <method-invocation>
-                <method-name>add</method-name>
-                <argument>ImportCommand</argument>
             </method-invocation>
             <method-invocation>
                 <method-name>add</method-name>

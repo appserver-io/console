@@ -43,7 +43,7 @@ class ORMExecutor extends AbstractExecutor
      *
      * @param EntityManagerInterface $em EntityManagerInterface instance used for persistence.
      */
-    public function __construct(EntityManagerInterface $em, PurgerInterface $purger = null)
+    public function __construct(EntityManagerInterface $em, ?PurgerInterface $purger = null)
     {
         $this->em = $em;
         if ($purger !== null) {

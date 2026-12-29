@@ -405,7 +405,7 @@ class Version extends \Doctrine\DBAL\Migrations\Version
             $this->state = self::STATE_NONE;
 
             return [];
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
 
             $this->outputWriter->write(sprintf(
                 '<error>Migration %s failed during %s. Error %s</error>',

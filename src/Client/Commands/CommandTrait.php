@@ -57,7 +57,17 @@ trait CommandTrait
         $this->logger = $logger;
 
         // you *must* call the parent constructor
-        parent::__construct();
+        parent::__construct(...$this->getParentArguments());
+    }
+
+    /**
+     * Returns the arguments the constructor of the parent command needs.
+     *
+     * @return array The arguments
+     */
+    protected function getParentArguments()
+    {
+        return array();
     }
 
     /**
@@ -105,7 +115,7 @@ trait CommandTrait
      *
      * @return void
      */
-    protected function configure()
+    protected function configure(): void
     {
 
         // invoke the parent method
@@ -166,7 +176,7 @@ trait CommandTrait
      *
      * @return void
      */
-    public function execute(InputInterface $input, OutputInterface $output)
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
 
         // initialize the DSV to connect to
@@ -187,5 +197,8 @@ trait CommandTrait
 
         // write the response to the console
         $output->write("{$response->getResponseText()}\n");
+
+        // the command has been executed
+        return 0;
     }
 }

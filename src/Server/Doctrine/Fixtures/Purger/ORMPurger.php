@@ -75,7 +75,7 @@ class ORMPurger implements PurgerInterface
      * @param \Doctrine\ORM\EntityManagerInterface              $em          The entity manager instance used for persistence
      * @param array                                             $fixtures    The array of fixtures to be included by the purge
      */
-    public function __construct(ApplicationInterface $application, EntityManagerInterface $em = null, array $fixtures = array())
+    public function __construct(ApplicationInterface $application, ?EntityManagerInterface $em = null, array $fixtures = array())
     {
         $this->em = $em;
         $this->fixtures = $fixtures;

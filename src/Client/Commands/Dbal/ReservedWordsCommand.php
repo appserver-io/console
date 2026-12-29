@@ -21,6 +21,7 @@
 namespace AppserverIo\Console\Client\Commands\Dbal;
 
 use AppserverIo\Console\Client\Commands\CommandTrait;
+use AppserverIo\Console\Client\Utils\RemoteConnectionProvider;
 
 /**
  * The command implementation to check if the current database contains identifiers that are reserved.
@@ -47,4 +48,14 @@ class ReservedWordsCommand extends \Doctrine\DBAL\Tools\Console\Command\Reserved
      * @var string
      */
     const COMMAND = 'dbal';
+
+    /**
+     * Returns the arguments the constructor of the parent command needs.
+     *
+     * @return array The arguments
+     */
+    protected function getParentArguments()
+    {
+        return array(new RemoteConnectionProvider());
+    }
 }

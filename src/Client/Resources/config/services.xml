@@ -22,30 +22,6 @@
             </call>
         </service>
 
-        <service id="console.command.migrations.diff" class="AppserverIo\Console\Client\Commands\Migrations\DiffCommand">
-            <argument id="logger" type="service"/>
-        </service>
-        <service id="console.command.migrations.execute" class="AppserverIo\Console\Client\Commands\Migrations\ExecuteCommand">
-            <argument id="logger" type="service"/>
-        </service>
-        <service id="console.command.migrations.generate" class="AppserverIo\Console\Client\Commands\Migrations\GenerateCommand">
-            <argument id="logger" type="service"/>
-        </service>
-        <service id="console.command.migrations.latest" class="AppserverIo\Console\Client\Commands\Migrations\LatestCommand">
-            <argument id="logger" type="service"/>
-        </service>
-        <service id="console.command.migrations.migrate" class="AppserverIo\Console\Client\Commands\Migrations\MigrateCommand">
-            <argument id="logger" type="service"/>
-        </service>
-        <service id="console.command.migrations.status" class="AppserverIo\Console\Client\Commands\Migrations\StatusCommand">
-            <argument id="logger" type="service"/>
-        </service>
-        <service id="console.command.migrations.up-to-date" class="AppserverIo\Console\Client\Commands\Migrations\UpToDateCommand">
-            <argument id="logger" type="service"/>
-        </service>
-        <service id="console.command.migrations.version" class="AppserverIo\Console\Client\Commands\Migrations\VersionCommand">
-            <argument id="logger" type="service"/>
-        </service>
         <service id="console.command.orm.convert-doctrine1-schema" class="AppserverIo\Console\Client\Commands\Orm\ConvertDoctrine1SchemaCommand">
             <argument id="logger" type="service"/>
         </service>
@@ -103,9 +79,6 @@
         <service id="console.command.orm.schema-tool.update" class="AppserverIo\Console\Client\Commands\Orm\SchemaTool\UpdateCommand">
             <argument id="logger" type="service"/>
         </service>
-        <service id="console.command.dbal.import" class="AppserverIo\Console\Client\Commands\Dbal\ImportCommand">
-            <argument id="logger" type="service"/>
-        </service>
         <service id="console.command.dbal.reserved-words" class="AppserverIo\Console\Client\Commands\Dbal\ReservedWordsCommand">
             <argument id="logger" type="service"/>
         </service>
@@ -117,30 +90,6 @@
         </service>
 
         <service id="application" class="AppserverIo\Console\Client\Application">
-            <call method="add">
-                <argument id="console.command.migrations.diff" type="service"/>
-            </call>
-            <call method="add">
-                <argument id="console.command.migrations.execute" type="service"/>
-            </call>
-            <call method="add">
-                <argument id="console.command.migrations.generate" type="service"/>
-            </call>
-            <call method="add">
-                <argument id="console.command.migrations.latest" type="service"/>
-            </call>
-            <call method="add">
-                <argument id="console.command.migrations.migrate" type="service"/>
-            </call>
-            <call method="add">
-                <argument id="console.command.migrations.status" type="service"/>
-            </call>
-            <call method="add">
-                <argument id="console.command.migrations.up-to-date" type="service"/>
-            </call>
-            <call method="add">
-                <argument id="console.command.migrations.version" type="service"/>
-            </call>
             <call method="add">
                 <argument id="console.command.orm.convert-doctrine1-schema" type="service"/>
             </call>
@@ -197,9 +146,6 @@
             </call>
             <call method="add">
                 <argument id="console.command.orm.schema-tool.update" type="service"/>
-            </call>
-            <call method="add">
-                <argument id="console.command.dbal.import" type="service"/>
             </call>
             <call method="add">
                 <argument id="console.command.dbal.reserved-words" type="service"/>
